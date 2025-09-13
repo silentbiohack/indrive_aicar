@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-09-13T16:35:38.292160",
+  "test_dataset_size": 60,
+  "models_tested": {
+    "Базовая модель": {
+      "overall_accuracy": 45.0,
+      "cleanliness_accuracy": 50.0,
+      "integrity_accuracy": 40.0,
+      "parameters": 11188184
+    },
+    "Продвинутая модель": {
+      "overall_accuracy": 75.0,
+      "cleanliness_accuracy": 85.0,
+      "integrity_accuracy": 65.0,
+      "parameters": 26454011
+    }
+  },
+  "summary": {
+    "best_model": "Продвинутая модель",
+    "max_accuracy": 75.0
+  }
+}

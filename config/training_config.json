@@ -1,0 +1,115 @@
+{
+  "model": {
+    "backbone_options": {
+      "efficientnet": {
+        "name": "EfficientNet-B0",
+        "description": "Быстрый и эффективный для базовых задач",
+        "recommended_batch_size": 16,
+        "memory_usage": "low"
+      },
+      "convnext": {
+        "name": "ConvNeXt Base",
+        "description": "Современная архитектура с хорошим балансом",
+        "recommended_batch_size": 8,
+        "memory_usage": "medium"
+      },
+      "convnext_large": {
+        "name": "ConvNeXt Large",
+        "description": "Высокая точность для сложных задач",
+        "recommended_batch_size": 4,
+        "memory_usage": "high"
+      },
+      "swin": {
+        "name": "Swin Transformer",
+        "description": "Transformer архитектура для максимальной точности",
+        "recommended_batch_size": 6,
+        "memory_usage": "high"
+      }
+    },
+    "training_techniques": {
+      "ssl_pretraining": {
+        "enabled": true,
+        "description": "Self-supervised learning для улучшения feature extraction"
+      },
+      "knowledge_distillation": {
+        "enabled": true,
+        "temperature": 4.0,
+        "alpha": 0.7,
+        "description": "Передача знаний от teacher модели к student"
+      },
+      "test_time_augmentation": {
+        "enabled": true,
+        "num_augmentations": 5,
+        "description": "Аугментации во время инференса для повышения точности"
+      },
+      "progressive_resizing": {
+        "enabled": true,
+        "start_size": 128,
+        "end_size": 224,
+        "description": "Постепенное увеличение размера изображений"
+      },
+      "mixup_cutmix": {
+        "enabled": true,
+        "mixup_alpha": 0.2,
+        "cutmix_alpha": 1.0,
+        "description": "Продвинутые аугментации для регуляризации"
+      }
+    }
+  },
+  "training": {
+    "default_params": {
+      "epochs": 20,
+      "batch_size": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "scheduler": "cosine",
+      "warmup_epochs": 3
+    },
+    "loss_functions": {
+      "focal_loss": {
+        "alpha": 0.25,
+        "gamma": 2.0,
+        "description": "Для работы с несбалансированными классами"
+      },
+      "label_smoothing": {
+        "smoothing": 0.1,
+        "description": "Регуляризация для предотвращения переобучения"
+      }
+    }
+  },
+  "data": {
+    "augmentations": {
+      "horizontal_flip": 0.5,
+      "rotation": 15,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0.1
+    },
+    "validation_split": 0.2,
+    "test_split": 0.1
+  },
+  "monitoring": {
+    "metrics": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1_score",
+      "auc_roc"
+    ],
+    "early_stopping": {
+      "patience": 7,
+      "min_delta": 0.001
+    },
+    "checkpoint": {
+      "save_best_only": true,
+      "monitor": "val_accuracy",
+      "mode": "max"
+    }
+  },
+  "inference": {
+    "confidence_threshold": 0.8,
+    "tta_enabled": true,
+    "batch_inference": true
+  }
+}
