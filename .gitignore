@@ -121,9 +121,11 @@ Thumbs.db
 runs/
 tensorboard/
 
-# Model artifacts (keep only essential models)
+# Model artifacts
 artifacts/
-!models/best_advanced_model.pth
+models/*.pth
+models/*.pt
+models/*.ckpt
 
 # Reports
 reports/
